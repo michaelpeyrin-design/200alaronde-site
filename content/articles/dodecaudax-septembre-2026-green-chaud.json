@@ -1,4 +1,57 @@
 {
+  "title": "Dodecaudax Septembre 2026 - Green Chaud !",
+  "slug": "dodecaudax-septembre-2026",
+  "date": "2026-09-28",
+  "category": "Dodecaudax",
+  "summary": "Un tour du caillou de Chartreuse inédit avec une belle ascension de la station de la Ruchère, une pause au bar/café Pignon sur route à St Pierre d'Entremont avant de grimper fortement sur Corbel. La suite sera plus roulante après les col des Egaux, Chambery retour sur Grenoble par Allevard.\n11 participants avec le smile d'une belle journée sous le soleil et finish à la bière... rdv le 10 octobre prochain pour le Vercors !",
+  "featured_image": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981029/septembre.jpg",
+  "published": true,
+  "show_in_archives": true,
+  "body": "Dimanche 27 septembre 2026, départ de Grenoble pour une virée en Chartreuse \"Green Chaud\"\n\n11 participants (13 inscrits) et que des gars (première fois de l'année). Nous décidons de ne faire qu'un groupe et les meilleurs attendront les plus lents au sommet de chacunes des ascensions.\n\nAu programme pour les chasseurs de cols :\n\nCol de la Placette\n\nCol de la Croix Bayard\n\nCol des 1000 martyrs\n\n**Col de la Ruchère**\n\nCol des Egaux\n\nCol de Couz\n\nC'est donc un tour du caillou inédit avec une belle ascension de la **station de la Ruchère**, une pause au bar/café [Pignons sur routes](https://www.pignonsurroutes.fr) à St Pierre d'Entremont avant de grimper fortement sur Corbel. \n\nLa suite sera plus roulante après les col des Egaux, Chambery retour sur Grenoble par Allevard.\n\nNos cyclistes ont terminé avec le smile une belle journée sous le soleil et une bière pour feter le dodecaudax de septembre... \n\nRdv le 10 octobre prochain pour le Vercors !",
+  "galleries": [
+    {
+      "type": "mosaic",
+      "columns": "3",
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981018/c194d5c1-2cc1-41f1-9d32-fd78d23b174a.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981020/d8c4bec4-5cd9-4c6f-aee4-f51e7179b925.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981022/febb8532-19da-4a76-b4aa-21bae89eeae7.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981018/8791c6de-b74f-42ff-9866-1e8077658fa1.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981022/7ef84fa5-a39d-430a-abcc-48138b5f46a4.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981023/09d03034-9d3a-4bc3-8bb2-eb2d659f05e2.jpg"
+        }
+      ]
+    },
+    {
+      "type": "carousel",
+      "columns": "4",
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981022/0c3f9376-b1a2-44c7-beb8-06d9dc7f99b6.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981029/35fb6b75-a02a-4beb-9d1b-6311eac6a6f6.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981019/ba0b286f-43a0-446d-bc4f-6c1d47ca7c82.jpg"
+        },
+        {
+          "src": "https://res.cloudinary.com/mqkf3ts4/image/upload/v1795981020/daf82c84-4e2a-4a90-8b31-50b300b69b6a.jpg"
+        }
+      ]
+    }
+  ],
   "media_blocks": [
     {
       "type": "mosaic",
@@ -31,58 +84,5 @@
         }
       ]
     }
-  ],
-  "body": "Dimanche 27 septembre 2026, départ de Grenoble pour une virée en Chartreuse \"Green Chaud\"\n\n11 participants (13 inscrits) et que des gars (première fois de l'année). Nous décidons de ne faire qu'un groupe et les meilleurs attendront les plus lents au sommet de chacunes des ascensions.\n\nAu programme pour les chasseurs de cols :\n\nCol de la Placette\n\nCol de la Croix Bayard\n\nCol des 1000 martyrs\n\n**Col de la Ruchère**\n\nCol des Egaux\n\nCol de Couz\n\nC'est donc un tour du caillou inédit avec une belle ascension de la **station de la Ruchère**, une pause au bar/café [Pignons sur routes](https://www.pignonsurroutes.fr) à St Pierre d'Entremont avant de grimper fortement sur Corbel. \n\nLa suite sera plus roulante après les col des Egaux, Chambery retour sur Grenoble par Allevard.\n\nNos cyclistes ont terminé avec le smile une belle journée sous le soleil et une bière pour feter le dodecaudax de septembre... \n\nRdv le 10 octobre prochain pour le Vercors !",
-  "summary": "Un tour du caillou de Chartreuse inédit avec une belle ascension de la station de la Ruchère, une pause au bar/café Pignon sur route à St Pierre d'Entremont avant de grimper fortement sur Corbel. La suite sera plus roulante après les col des Egaux, Chambery retour sur Grenoble par Allevard.\n11 participants avec le smile d'une belle journée sous le soleil et finish à la bière... rdv le 10 octobre prochain pour le Vercors !",
-  "show_in_archives": true,
-  "featured_image": "/assets/uploads/septembre.jpg",
-  "slug": "dodecaudax-septembre-2026",
-  "published": true,
-  "date": "2026-09-28",
-  "galleries": [
-    {
-      "type": "mosaic",
-      "columns": "3",
-      "images": [
-        {
-          "src": "/assets/uploads/c194d5c1-2cc1-41f1-9d32-fd78d23b174a.jpg"
-        },
-        {
-          "src": "/assets/uploads/d8c4bec4-5cd9-4c6f-aee4-f51e7179b925.jpg"
-        },
-        {
-          "src": "/assets/uploads/febb8532-19da-4a76-b4aa-21bae89eeae7.jpg"
-        },
-        {
-          "src": "/assets/uploads/8791c6de-b74f-42ff-9866-1e8077658fa1.jpg"
-        },
-        {
-          "src": "/assets/uploads/7ef84fa5-a39d-430a-abcc-48138b5f46a4.jpg"
-        },
-        {
-          "src": "/assets/uploads/09d03034-9d3a-4bc3-8bb2-eb2d659f05e2.jpg"
-        }
-      ]
-    },
-    {
-      "type": "carousel",
-      "columns": "4",
-      "images": [
-        {
-          "src": "/assets/uploads/0c3f9376-b1a2-44c7-beb8-06d9dc7f99b6.jpg"
-        },
-        {
-          "src": "/assets/uploads/35fb6b75-a02a-4beb-9d1b-6311eac6a6f6.jpg"
-        },
-        {
-          "src": "/assets/uploads/ba0b286f-43a0-446d-bc4f-6c1d47ca7c82.jpg"
-        },
-        {
-          "src": "/assets/uploads/daf82c84-4e2a-4a90-8b31-50b300b69b6a.jpg"
-        }
-      ]
-    }
-  ],
-  "title": "Dodecaudax Septembre 2026 - Green Chaud !",
-  "category": "Dodecaudax"
+  ]
 }

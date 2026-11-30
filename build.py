@@ -206,7 +206,7 @@ def markdown_to_html(text, galleries=None):
     return finish("\n".join(out))
 
 def header():
-    links = '<a href="/pages/nos-sorties.html">Calendrier route</a><a href="/pages/gravel.html">Gravel</a><a href="/sorties.html">Archives</a><a href="/pages/les-copains.html">Les copains</a><a href="/pages/boutique.html">Boutique</a><a href="/pages/documents.html">Documents</a>'
+    links = '<a href="/pages/nos-sorties.html">Calendrier route</a><a href="/pages/gravel.html">Gravel</a><a href="/sorties.html">Archives</a><a href="/pages/les-copains.html">Les copains</a><a href="/pages/nos-velos.html">Nos vélos</a><a href="/pages/boutique.html">Boutique</a><a href="/pages/documents.html">Documents</a>'
     apps = '<a class="association-app" href="https://dodecaudax.200alaronde.fr/" target="_blank" rel="noopener">Cols &amp; Dodecaudax</a><a class="association-app" href="https://brevets.200alaronde.fr/" target="_blank" rel="noopener">Brevets</a><a class="association-app" href="https://lebonbraquet.200alaronde.fr/" target="_blank" rel="noopener">Bon braquet</a>'
     contact = '<a href="https://chat.whatsapp.com/LlSf99E2niNATpJlFxNskL" target="_blank" rel="noopener">WhatsApp</a><a href="/pages/contact.html">Contact</a>'
     desktop_apps = '<a class="association-app apps-hub-link" href="/pages/applications.html">Applications</a>'
@@ -259,7 +259,7 @@ def shell(title, content, desc="", path="/", image="", kind="WebPage", date="", 
         '<link rel="stylesheet" href="/assets/css/site.css?v=5.0.8"><link rel="stylesheet" href="/assets/css/gallery-responsive.css?v=5.1.4">' + jsonld_script(data)
     )
     body_class = ' class="gravel-page"' if path == '/pages/gravel.html' else ''
-    return '<!doctype html><html lang="fr"><head>' + head + '</head><body' + body_class + '><div class="site-version">v5.1.11</div>' + header() + '<main>' + content + '</main><footer><div class="wrap">200 à la ronde · Grenoble · Cyclisme longue distance</div></footer>' + CAROUSEL_JS + CF_ANALYTICS + GA_ANALYTICS + '</body></html>'
+    return '<!doctype html><html lang="fr"><head>' + head + '</head><body' + body_class + '><div class="site-version">v5.1.12</div>' + header() + '<main>' + content + '</main><footer><div class="wrap">200 à la ronde · Grenoble · Cyclisme longue distance</div></footer>' + CAROUSEL_JS + CF_ANALYTICS + GA_ANALYTICS + '</body></html>'
 
 articles = load_jsons(ROOT/"content"/"articles")
 articles.sort(key=lambda x: x.get("date",""), reverse=True)
@@ -426,6 +426,12 @@ copains_cards = ''.join(re.sub(r'<div class="archive-card-top">.*?</div>', '', _
 copains_body = '<div class="wrap page-head"><div class="eyebrow">Les copains</div><h1>Les copains</h1><p class="lead">les rencontres de 200àlaronde</p></div><div class="wrap archives-shell"><div class="archive-cards">' + (copains_cards or '<p>Aucun article dans ces catégories pour le moment.</p>') + '</div></div>'
 (ROOT/"pages"/"les-copains.html").write_text(shell("Les copains", copains_body, "Les magasins et artisans rencontrés par 200 à la ronde, classés par ordre alphabétique.", path="/pages/les-copains.html"), encoding="utf-8")
 
+# Nos vélos : articles de la catégorie dédiée, du plus récent au plus ancien.
+velos = [a for a in articles if str(a.get("category", "")).strip().casefold() in {"nos vélos", "nos velos"}]
+velos_cards = ''.join(_archive_card(a) for a in velos)
+velos_body = '<div class="wrap page-head"><div class="eyebrow">200 à la ronde</div><h1>Nos vélos</h1><p class="lead">Les vélos de nos adhérents, leurs montages et leurs aventures.</p></div><div class="wrap archives-shell"><div class="archive-cards">' + (velos_cards or '<p>Aucun vélo présenté pour le moment. Retrouvez bientôt nos montures ici !</p>') + '</div></div>'
+(ROOT/"pages"/"nos-velos.html").write_text(shell("Nos vélos", velos_body, "Les vélos des adhérents de 200 à la ronde : présentations et montages.", path="/pages/nos-velos.html"), encoding="utf-8")
+
 print("Site généré :", len(articles), "articles")
 
 
@@ -443,7 +449,7 @@ def _home_card(a):
         summary = summary[:219].rstrip() + "…"
     slug = a.get("slug","")
     return (
-        '<article class="card">' + img_tag +
+        '<article class="card" data-category="' + esc(a.get("category", "")) + '">' + img_tag +
         '<div class="card-body">'
         '<div class="meta">' + esc(a.get("date","")) + ' · ' + esc(a.get("category","")) + '</div>'
         '<h3>' + esc(a.get("title","")) + '</h3>'
@@ -457,17 +463,21 @@ if home_path.exists():
     home = home_path.read_text(encoding="utf-8")
     block = (
         '<!-- HOME_ARTICLES_START -->'
-        '<div class="grid">' + "".join(_home_card(a) for a in articles[:25]) + '</div>'
+        '<div class="home-filter-bar"><label for="home-category">Catégorie</label><select id="home-category" aria-label="Filtrer les articles par catégorie"><option value="">Toutes les catégories</option>' + ''.join('<option value="' + esc(c) + '">' + esc(c) + '</option>' for c in sorted({str(a.get("category", "")).strip() for a in articles if str(a.get("category", "")).strip()}, key=str.casefold)) + '</select></div>'
+        '<div class="grid home-articles">' + "".join(_home_card(a) for a in articles) + '</div>'
+        '<p id="home-no-results" hidden>Aucun article dans cette catégorie.</p>'
+        '<script defer src="/assets/js/home-categories.js?v=5.1.12"></script>'
         '<div class="actions"><a class="btn" href="/sorties.html">Voir tous les articles</a></div>'
         '<!-- HOME_ARTICLES_END -->'
     )
     if '<!-- HOME_ARTICLES_START -->' in home:
         home = re.sub(r'<!-- HOME_ARTICLES_START -->.*?<!-- HOME_ARTICLES_END -->', block, home, count=1, flags=re.S)
-    home = re.sub(r'<div class="site-version">v[^<]+</div>', '<div class="site-version">v5.1.10</div>', home, count=1)
+    home = re.sub(r'<div class="site-version">v[^<]+</div>', '<div class="site-version">v5.1.12</div>', home, count=1)
     home = re.sub(r'/assets/css/site\.css\?v=[^"\']+', '/assets/css/site.css?v=5.0.8', home, count=1)
-    home = re.sub(r'<div class="site-version">v[^<]+</div>', '<div class="site-version">v5.1.10</div>', home, count=1)
+    home = re.sub(r'<div class="site-version">v[^<]+</div>', '<div class="site-version">v5.1.12</div>', home, count=1)
     home = re.sub(r'/assets/css/site\.css\?v=[^"\']+', '/assets/css/site.css?v=5.0.8', home, count=1)
     home = home.replace('https://roadbook.200alaronde.fr/', 'https://brevets.200alaronde.fr/').replace('>Roadbook</a>', '>Brevets</a>')
+    home = home.replace('<a href="/pages/boutique.html">Boutique</a>', '<a href="/pages/nos-velos.html">Nos vélos</a><a href="/pages/boutique.html">Boutique</a>') if '/pages/nos-velos.html' not in home else home
     home_path.write_text(home, encoding="utf-8")
 
 
@@ -476,7 +486,7 @@ if home_path.exists():
 
 # --- V3.7.13 : SEO technique + Cloudflare Web Analytics ---
 def _published_routes():
-    routes = [("/", "1.0"), ("/sorties.html", "0.8"), ("/pages/les-copains.html", "0.8"), ("/pages/boutique.html", "0.8")]
+    routes = [("/", "1.0"), ("/sorties.html", "0.8"), ("/pages/les-copains.html", "0.8"), ("/pages/nos-velos.html", "0.8"), ("/pages/boutique.html", "0.8")]
     for p in load_jsons(ROOT/"content"/"pages"):
         slug = p.get("slug") or "page"
         if slug != "versions":

@@ -1,8 +1,9 @@
 {
-  "body": "",
+  "title": "À venir",
   "slug": "nos-sorties",
-  "intro": "Retrouvez le calendrier 2026/2027 de nos dodecaudax (sorties de +200km).",
+  "menu_label": "À venir",
   "published": true,
+  "intro": "Retrouvez le calendrier 2026/2027 de nos dodecaudax (sorties de +200km).",
   "months": [
     {
       "month": 1,
@@ -15,7 +16,8 @@
       "month": 2,
       "name": "Février",
       "registration_open": false,
-      "registration_url": ""
+      "registration_url": "https://200alaronde.assoconnect.com/collect/description/796375-n-dodecaudax-fevrier-27-200alaronde-chaud-chocolat-209km-2400d",
+      "outing_info": "Chaud chocolat (Valrhona) 209km 2400D+"
     },
     {
       "month": 3,
@@ -80,9 +82,8 @@
       "outing_info": "Crest'inerie Dromoise (samedi 05/12/2026)"
     }
   ],
-  "menu_label": "À venir",
+  "departure_note": "Pour les sorties au départ de Grenoble, le lieu de départ / arrivée sera devant l'arret Tram C Flandrin / Valmy.",
   "seo_title": "dodecaudax 200alaronde",
-  "title": "À venir",
   "seo_description": "Retrouvez le calendrier 2026/2027 de nos dodecaudax (sorties de +200km).",
-  "departure_note": "Pour les sorties au départ de Grenoble, le lieu de départ / arrivée sera devant l'arret Tram C Flandrin / Valmy."
+  "body": ""
 }
